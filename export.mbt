@@ -416,7 +416,7 @@ fn escape_json(s : String) -> String {
 
 ///|
 /// Return a single hex digit for values 0..15.
-fn hex_digit(value : Int) -> String {
+fn hex_digit(value : Int32) -> String {
   match value {
     0 => "0"
     1 => "1"

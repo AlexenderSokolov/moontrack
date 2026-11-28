@@ -63,16 +63,17 @@ pub fn percentile_doubles(values : Array[Double], p : Double) -> Double {
 ///
 /// This extends `MetricStats` with median, standard deviation, and
 /// percentile support for richer statistical analysis.
+#derive(Debug)
 pub struct MetricSummary {
   priv key : String
-  priv count : Int
+  priv count : Int32
   priv min_val : Double
   priv max_val : Double
   priv mean_val : Double
   priv median_val : Double
   priv stddev_val : Double
   priv values : Array[Double]
-} derive(Debug)
+}
 
 ///|
 /// Return the metric key.
@@ -82,7 +83,7 @@ pub fn MetricSummary::key(self : MetricSummary) -> String {
 
 ///|
 /// Return the number of data points.
-pub fn MetricSummary::count(self : MetricSummary) -> Int {
+pub fn MetricSummary::count(self : MetricSummary) -> Int32 {
   self.count
 }
 

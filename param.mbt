@@ -1,43 +1,45 @@
 ///|
 /// The type of a parameter value.
+#derive(Eq, Debug)
 pub(all) enum ParamType {
   IntParam
   FloatParam
   BoolParam
   StringParam
-} derive(Eq, Debug)
+}
 
 ///|
 /// A parameter key-value pair with type information.
+#derive(Eq, Debug)
 pub struct Param {
   priv key : String
   priv value : String
   priv type_ : ParamType
   priv description : String
-} derive(Eq, Debug)
+}
 
 ///|
 /// Build a string parameter.
 pub fn Param::new_string(key : String, value : String) -> Param {
-  { key, value, type_: StringParam, description: "" }
+  { key, value, type_: StringParam, description: "", }
 }
 
 ///|
 /// Build an integer parameter.
-pub fn Param::new_int(key : String, value : Int) -> Param {
-  { key, value: value.to_string(), type_: IntParam, description: "" }
+pub fn Param::new_int(key : String, value : Int32) -> Param {
+  { key, value: value.to_string(), type_: IntParam, description: "", }
 }
 
 ///|
 /// Build a float parameter.
 pub fn Param::new_float(key : String, value : Double) -> Param {
-  { key, value: value.to_string(), type_: FloatParam, description: "" }
+  { key, value: value.to_string(), type_: FloatParam, description: "", }
 }
 
 ///|
 /// Build a boolean parameter.
 pub fn Param::new_bool(key : String, value : Bool) -> Param {
-  { key, value: value.to_string(), type_: BoolParam, description: "" }
+  { key, value: value.to_string(), type_: BoolParam, description: "", }
 }
 
 ///|
@@ -97,7 +99,7 @@ pub fn Param::new_typed(
   value : String,
   type_ : ParamType,
 ) -> Param {
-  { key, value, type_, description: "" }
+  { key, value, type_, description: "", }
 }
 
 ///|

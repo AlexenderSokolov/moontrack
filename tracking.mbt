@@ -1,5 +1,6 @@
 ///|
 /// Errors raised by the tracking store.
+#derive(Eq, Debug)
 pub(all) enum TrackingError {
   DuplicateExperiment(String)
   ExperimentNotFound(String)
@@ -7,7 +8,7 @@ pub(all) enum TrackingError {
   RunNotFound(String)
   InvalidStatusTransition(String, RunStatus, RunStatus)
   ParamAlreadyExists(String, String)
-} derive(Eq, Debug)
+}
 
 ///|
 /// Return a readable diagnostic for a tracking error.
@@ -30,15 +31,16 @@ pub fn TrackingError::message(self : TrackingError) -> String {
 /// transitions) are enforced uniformly. The store uses arrays internally
 /// because expected experiment counts are small; this keeps traversal and
 /// mutation straightforward while the public API settles.
+#derive(Debug)
 pub struct TrackingStore {
   priv mut experiments : Array[Experiment]
   priv mut runs : Array[Run]
-} derive(Debug)
+}
 
 ///|
 /// Build an empty tracking store.
 pub fn TrackingStore::new() -> TrackingStore {
-  { experiments: [], runs: [] }
+  { experiments: [], runs: [], }
 }
 
 ///|
@@ -82,7 +84,7 @@ pub fn TrackingStore::list_experiments(self : TrackingStore) -> Array[String] {
 
 ///|
 /// Return the number of experiments.
-pub fn TrackingStore::experiment_count(self : TrackingStore) -> Int {
+pub fn TrackingStore::experiment_count(self : TrackingStore) -> Int32 {
   self.experiments.length()
 }
 
@@ -132,7 +134,7 @@ pub fn TrackingStore::list_runs(self : TrackingStore) -> Array[String] {
 
 ///|
 /// Return the number of runs.
-pub fn TrackingStore::run_count(self : TrackingStore) -> Int {
+pub fn TrackingStore::run_count(self : TrackingStore) -> Int32 {
   self.runs.length()
 }
 
@@ -299,7 +301,7 @@ pub fn TrackingStore::import_run(
 fn TrackingStore::find_experiment_index(
   self : TrackingStore,
   id : String,
-) -> Int {
+) -> Int32 {
   for i = 0; i < self.experiments.length(); i = i + 1 {
     if self.experiments[i].id() == id {
       return i
@@ -310,7 +312,7 @@ fn TrackingStore::find_experiment_index(
 
 ///|
 /// Find the array index of a run by id. Returns -1 if not found.
-fn TrackingStore::find_run_index(self : TrackingStore, id : String) -> Int {
+fn TrackingStore::find_run_index(self : TrackingStore, id : String) -> Int32 {
   for i = 0; i < self.runs.length(); i = i + 1 {
     if self.runs[i].id() == id {
       return i

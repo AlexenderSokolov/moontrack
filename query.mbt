@@ -3,13 +3,14 @@
 ///
 /// All specified conditions must match (AND semantics). An empty filter
 /// matches all runs.
+#derive(Debug)
 pub struct RunFilter {
   priv statuses : Array[RunStatus]
   priv tags_any : Array[String]
   priv params_match : Array[(String, String)]
   priv metric_min : Array[(String, Double)]
   priv metric_max : Array[(String, Double)]
-} derive(Debug)
+}
 
 ///|
 /// Build an empty run filter that matches everything.
@@ -29,7 +30,7 @@ pub fn RunFilter::with_statuses(
   self : RunFilter,
   statuses : Array[RunStatus],
 ) -> RunFilter {
-  { ..self, statuses: statuses.copy() }
+  { ..self, statuses: statuses.copy(), }
 }
 
 ///|
@@ -38,7 +39,7 @@ pub fn RunFilter::with_tags_any(
   self : RunFilter,
   tags : Array[String],
 ) -> RunFilter {
-  { ..self, tags_any: tags.copy() }
+  { ..self, tags_any: tags.copy(), }
 }
 
 ///|
@@ -50,7 +51,7 @@ pub fn RunFilter::with_param(
 ) -> RunFilter {
   let mut updated = self.params_match.copy()
   updated.push((key, value))
-  { ..self, params_match: updated }
+  { ..self, params_match: updated, }
 }
 
 ///|
@@ -62,7 +63,7 @@ pub fn RunFilter::with_metric_min(
 ) -> RunFilter {
   let mut updated = self.metric_min.copy()
   updated.push((key, min))
-  { ..self, metric_min: updated }
+  { ..self, metric_min: updated, }
 }
 
 ///|
@@ -74,7 +75,7 @@ pub fn RunFilter::with_metric_max(
 ) -> RunFilter {
   let mut updated = self.metric_max.copy()
   updated.push((key, max))
-  { ..self, metric_max: updated }
+  { ..self, metric_max: updated, }
 }
 
 ///|
@@ -147,34 +148,35 @@ pub fn RunFilter::matches(self : RunFilter, run : Run) -> Bool {
 
 ///|
 /// Sort key for ordering runs by a metric or parameter value.
+#derive(Debug)
 pub struct SortKey {
   priv key : String
   priv ascending : Bool
   priv by_metric : Bool
-} derive(Debug)
+}
 
 ///|
 /// Build a sort key that sorts runs by a metric value in ascending order.
 pub fn SortKey::by_metric_ascending(key : String) -> SortKey {
-  { key, ascending: true, by_metric: true }
+  { key, ascending: true, by_metric: true, }
 }
 
 ///|
 /// Build a sort key that sorts runs by a metric value in descending order.
 pub fn SortKey::by_metric_descending(key : String) -> SortKey {
-  { key, ascending: false, by_metric: true }
+  { key, ascending: false, by_metric: true, }
 }
 
 ///|
 /// Build a sort key that sorts runs by a parameter value in ascending order.
 pub fn SortKey::by_param_ascending(key : String) -> SortKey {
-  { key, ascending: true, by_metric: false }
+  { key, ascending: true, by_metric: false, }
 }
 
 ///|
 /// Build a sort key that sorts runs by a parameter value in descending order.
 pub fn SortKey::by_param_descending(key : String) -> SortKey {
-  { key, ascending: false, by_metric: false }
+  { key, ascending: false, by_metric: false, }
 }
 
 ///|
@@ -216,7 +218,7 @@ fn sort_runs(runs : Array[Run], sk : SortKey) -> Array[Run] {
 
 ///|
 /// Compare two runs according to a sort key. Returns -1, 0, or 1.
-fn compare_runs(a : Run, b : Run, sk : SortKey) -> Int {
+fn compare_runs(a : Run, b : Run, sk : SortKey) -> Int32 {
   if sk.by_metric {
     let va = match a.latest_metric(sk.key) {
       Some(m) => m.value()

@@ -4,16 +4,18 @@
 /// For each metric key present in both runs, a `MetricDelta` is computed.
 /// Metrics only in the baseline are noted as removed; metrics only in the
 /// comparison run are noted as added.
+#derive(Debug)
 pub struct RunComparison {
   priv baseline_id : String
   priv comparison_id : String
   priv deltas : Array[MetricDelta]
   priv added_keys : Array[String]
   priv removed_keys : Array[String]
-} derive(Debug)
+}
 
 ///|
 /// The difference between a metric value in two runs.
+#derive(Debug)
 pub struct MetricDelta {
   priv key : String
   priv baseline_value : Double
@@ -22,7 +24,7 @@ pub struct MetricDelta {
   priv percent_change : Double
   priv direction : MetricDirection
   priv improved : Bool
-} derive(Debug)
+}
 
 ///|
 /// Return the baseline run id.

@@ -1,9 +1,10 @@
 ///|
 /// Severity level for a validation issue.
+#derive(Eq, Debug)
 pub(all) enum ValidationSeverity {
   Error
   Warning
-} derive(Eq, Debug)
+}
 
 ///|
 /// Return a stable machine-readable severity kind string.
@@ -22,13 +23,14 @@ pub fn ValidationSeverity::label(self : ValidationSeverity) -> String {
 
 ///|
 /// A single validation issue found during store validation.
+#derive(Debug)
 pub struct ValidationIssue {
   priv severity : ValidationSeverity
   priv code : String
   priv message : String
   priv run_id : String?
   priv experiment_id : String?
-} derive(Debug)
+}
 
 ///|
 /// Build a validation issue with the given severity, code, and message.
@@ -37,7 +39,7 @@ pub fn ValidationIssue::new(
   code : String,
   message : String,
 ) -> ValidationIssue {
-  { severity, code, message, run_id: None, experiment_id: None }
+  { severity, code, message, run_id: None, experiment_id: None, }
 }
 
 ///|
@@ -76,7 +78,7 @@ pub fn ValidationIssue::with_experiment_id(
   self : ValidationIssue,
   experiment_id : String,
 ) -> ValidationIssue {
-  { ..self, experiment_id: Some(experiment_id) }
+  { ..self, experiment_id: Some(experiment_id), }
 }
 
 ///|
@@ -85,19 +87,20 @@ pub fn ValidationIssue::with_run_id(
   self : ValidationIssue,
   run_id : String,
 ) -> ValidationIssue {
-  { ..self, run_id: Some(run_id) }
+  { ..self, run_id: Some(run_id), }
 }
 
 ///|
 /// The result of validating a tracking store.
+#derive(Debug)
 pub struct ValidationResult {
   priv issues : Array[ValidationIssue]
-} derive(Debug)
+}
 
 ///|
 /// Build an empty validation result.
 pub fn ValidationResult::new() -> ValidationResult {
-  { issues: [] }
+  { issues: [], }
 }
 
 ///|
@@ -110,7 +113,7 @@ pub fn ValidationResult::issues(
 
 ///|
 /// Return the total number of issues.
-pub fn ValidationResult::issue_count(self : ValidationResult) -> Int {
+pub fn ValidationResult::issue_count(self : ValidationResult) -> Int32 {
   self.issues.length()
 }
 
@@ -119,7 +122,7 @@ pub fn ValidationResult::issue_count(self : ValidationResult) -> Int {
 pub fn ValidationResult::count_by_severity(
   self : ValidationResult,
   severity : ValidationSeverity,
-) -> Int {
+) -> Int32 {
   let mut count = 0
   for issue in self.issues {
     if issue.severity() == severity {
@@ -131,13 +134,13 @@ pub fn ValidationResult::count_by_severity(
 
 ///|
 /// Return the number of error-severity issues.
-pub fn ValidationResult::error_count(self : ValidationResult) -> Int {
+pub fn ValidationResult::error_count(self : ValidationResult) -> Int32 {
   self.count_by_severity(Error)
 }
 
 ///|
 /// Return the number of warning-severity issues.
-pub fn ValidationResult::warning_count(self : ValidationResult) -> Int {
+pub fn ValidationResult::warning_count(self : ValidationResult) -> Int32 {
   self.count_by_severity(Warning)
 }
 

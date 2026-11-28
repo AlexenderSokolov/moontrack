@@ -3,13 +3,14 @@
 ///
 /// This captures enough context for another session to reproduce the run:
 /// the code version, the exact command, the environment, and the random seed.
+#derive(Eq, Debug)
 pub struct ReproducibilityInfo {
   priv code_version : String
   priv command : String
   priv environment : Map[String, String]
-  priv random_seed : Int?
+  priv random_seed : Int32?
   priv dependencies : Array[String]
-} derive(Eq, Debug)
+}
 
 ///|
 /// Build reproducibility info with empty environment and no seed.
@@ -48,7 +49,7 @@ pub fn ReproducibilityInfo::environment(
 
 ///|
 /// Return the random seed if set.
-pub fn ReproducibilityInfo::random_seed(self : ReproducibilityInfo) -> Int? {
+pub fn ReproducibilityInfo::random_seed(self : ReproducibilityInfo) -> Int32? {
   self.random_seed
 }
 
@@ -66,16 +67,16 @@ pub fn ReproducibilityInfo::with_environment(
   self : ReproducibilityInfo,
   env : Map[String, String],
 ) -> ReproducibilityInfo {
-  { ..self, environment: env.copy() }
+  { ..self, environment: env.copy(), }
 }
 
 ///|
 /// Set the random seed.
 pub fn ReproducibilityInfo::with_random_seed(
   self : ReproducibilityInfo,
-  seed : Int,
+  seed : Int32,
 ) -> ReproducibilityInfo {
-  { ..self, random_seed: Some(seed) }
+  { ..self, random_seed: Some(seed), }
 }
 
 ///|
@@ -84,5 +85,5 @@ pub fn ReproducibilityInfo::with_dependencies(
   self : ReproducibilityInfo,
   deps : Array[String],
 ) -> ReproducibilityInfo {
-  { ..self, dependencies: deps.copy() }
+  { ..self, dependencies: deps.copy(), }
 }

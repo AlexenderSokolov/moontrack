@@ -160,7 +160,7 @@ fn render_lineage_node(
   run_id : String,
   lineage : LineageTracker,
   out : StringBuilder,
-  depth : Int,
+  depth : Int32,
 ) -> Unit {
   for i = 0; i < depth; i = i + 1 {
     out <+ "  "
@@ -229,7 +229,7 @@ fn render_lineage_json_node(
   run_id : String,
   lineage : LineageTracker,
   out : StringBuilder,
-  indent : Int,
+  indent : Int32,
 ) -> Unit {
   let pad = "  ".repeat(indent)
   out <+ "\{pad}{\n"
