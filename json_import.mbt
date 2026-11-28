@@ -1,5 +1,6 @@
 ///|
 /// Errors raised during JSON import and validation.
+#derive(Eq, Debug)
 pub(all) enum JsonImportError {
   InvalidJsonSyntax(String)
   UnsupportedSchemaVersion(String)
@@ -12,7 +13,7 @@ pub(all) enum JsonImportError {
   InvalidRunStatus(String)
   InvalidParamType(String)
   InvalidMetricDirection(String)
-} derive(Eq, Debug)
+}
 
 ///|
 /// Return a readable diagnostic for a JSON import error.

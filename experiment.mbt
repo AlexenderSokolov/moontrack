@@ -3,6 +3,7 @@
 ///
 /// An experiment groups runs that share the same research question or
 /// hypothesis. Each run records its own parameters, metrics, and artifacts.
+#derive(Debug)
 pub struct Experiment {
   priv id : String
   priv name : String
@@ -11,7 +12,7 @@ pub struct Experiment {
   priv created_at : String
   priv mut runs : Array[Run]
   priv metadata : Map[String, String]
-} derive(Debug)
+}
 
 ///|
 /// Build an empty experiment.
@@ -84,7 +85,7 @@ pub fn Experiment::with_tags(
   self : Experiment,
   tags : Array[String],
 ) -> Experiment {
-  { ..self, tags: tags.copy() }
+  { ..self, tags: tags.copy(), }
 }
 
 ///|
@@ -102,12 +103,12 @@ pub fn Experiment::with_metadata(
   self : Experiment,
   metadata : Map[String, String],
 ) -> Experiment {
-  { ..self, metadata: metadata.copy() }
+  { ..self, metadata: metadata.copy(), }
 }
 
 ///|
 /// Return the number of runs in this experiment.
-pub fn Experiment::run_count(self : Experiment) -> Int {
+pub fn Experiment::run_count(self : Experiment) -> Int32 {
   self.runs.length()
 }
 

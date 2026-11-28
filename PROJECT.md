@@ -11,7 +11,7 @@
 | 主要语言 | MoonBit |
 | 许可证 | Apache-2.0 |
 | GitHub | https://github.com/AlexenderSokolov/moontrack |
-| Mooncakes | 待发布至 mooncakes.io |
+| Mooncakes | 已发布 `0.1.0` |
 | 测试 | 129 项测试通过 |
 | CLI 工具 | demo, track, query, bench |
 
@@ -107,7 +107,7 @@ moon run cmd/bench
 - `moon info` 通过，且生成的 `pkg.generated.mbti` 无未提交差异。
 - `moon check --deny-warn` 无错误或警告。
 - `moon build --deny-warn` 显式构建通过。
-- `moon test --deny-warn` 全部通过，当前基线为 49 项。
+- `moon test --deny-warn` 全部通过，当前基线为 129 项。
 - `moon run cmd/demo` 输出 Markdown、JSON、比较、查询和 CSV。
 - `moon run cmd/track` 输出追踪、JSON 和比较。
 - `moon run cmd/query` 输出查询、排序和 CSV。

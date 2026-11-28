@@ -1,15 +1,17 @@
 ///|
 /// Lifecycle status of a run.
+#derive(Eq, Debug)
 pub(all) enum RunStatus {
   Created
   Running
   Completed
   Failed
   Killed
-} derive(Eq, Debug)
+}
 
 ///|
 /// A single experiment run recording parameters, metrics, and artifacts.
+#derive(Debug)
 pub struct Run {
   priv id : String
   priv experiment_id : String
@@ -23,7 +25,7 @@ pub struct Run {
   priv mut reproducibility : ReproducibilityInfo?
   priv mut notes : Array[String]
   priv mut error_message : String
-} derive(Debug)
+}
 
 ///|
 /// Build a new run in `Created` status.
@@ -125,19 +127,19 @@ pub fn Run::with_start_time(self : Run, start_time : String) -> Run {
 ///|
 /// Add tags to a run.
 pub fn Run::with_tags(self : Run, tags : Array[String]) -> Run {
-  { ..self, tags: tags.copy() }
+  { ..self, tags: tags.copy(), }
 }
 
 ///|
 /// Set reproducibility information.
 pub fn Run::with_reproducibility(self : Run, info : ReproducibilityInfo) -> Run {
-  { ..self, reproducibility: Some(info) }
+  { ..self, reproducibility: Some(info), }
 }
 
 ///|
 /// Set the error message for a failed run.
 pub fn Run::with_error_message(self : Run, msg : String) -> Run {
-  { ..self, error_message: msg }
+  { ..self, error_message: msg, }
 }
 
 ///|
@@ -187,19 +189,19 @@ pub fn Run::set_reproducibility(
 
 ///|
 /// Return the number of parameters.
-pub fn Run::param_count(self : Run) -> Int {
+pub fn Run::param_count(self : Run) -> Int32 {
   self.parameters.length()
 }
 
 ///|
 /// Return the number of metrics.
-pub fn Run::metric_count(self : Run) -> Int {
+pub fn Run::metric_count(self : Run) -> Int32 {
   self.metrics.length()
 }
 
 ///|
 /// Return the number of artifacts.
-pub fn Run::artifact_count(self : Run) -> Int {
+pub fn Run::artifact_count(self : Run) -> Int32 {
   self.artifacts.length()
 }
 

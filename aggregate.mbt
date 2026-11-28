@@ -1,13 +1,14 @@
 ///|
 /// Aggregated metric statistics across multiple runs.
+#derive(Debug)
 pub struct MetricStats {
   priv key : String
-  priv count : Int
+  priv count : Int32
   priv min_val : Double
   priv max_val : Double
   priv mean_val : Double
   priv values : Array[Double]
-} derive(Debug)
+}
 
 ///|
 /// Return the metric key.
@@ -17,7 +18,7 @@ pub fn MetricStats::key(self : MetricStats) -> String {
 
 ///|
 /// Return the number of runs that have this metric.
-pub fn MetricStats::count(self : MetricStats) -> Int {
+pub fn MetricStats::count(self : MetricStats) -> Int32 {
   self.count
 }
 

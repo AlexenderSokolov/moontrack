@@ -4,14 +4,15 @@
 /// This module allows tracking which runs are derived from which other runs,
 /// forming a lineage tree. A run may have at most one parent. Cycles are
 /// rejected.
+#derive(Debug)
 pub struct LineageTracker {
   priv mut parent_of : Array[(String, String)]
-} derive(Debug)
+}
 
 ///|
 /// Build an empty lineage tracker.
 pub fn LineageTracker::new() -> LineageTracker {
-  { parent_of: [] }
+  { parent_of: [], }
 }
 
 ///|
@@ -147,7 +148,7 @@ pub fn LineageTracker::root(self : LineageTracker, child : String) -> String {
 
 ///|
 /// Return the lineage depth (number of ancestors).
-pub fn LineageTracker::depth(self : LineageTracker, child : String) -> Int {
+pub fn LineageTracker::depth(self : LineageTracker, child : String) -> Int32 {
   self.ancestors(child).length()
 }
 
@@ -169,7 +170,7 @@ pub fn LineageTracker::lineage_path(
 
 ///|
 /// Return the total number of parent-child edges.
-pub fn LineageTracker::edge_count(self : LineageTracker) -> Int {
+pub fn LineageTracker::edge_count(self : LineageTracker) -> Int32 {
   self.parent_of.length()
 }
 
@@ -253,12 +254,13 @@ fn LineageTracker::would_create_cycle(
 
 ///|
 /// Errors raised by lineage operations.
+#derive(Eq, Debug)
 pub(all) enum LineageError {
   SelfParent(String)
   ParentAlreadySet(String)
   LineageCycle(String, String)
   NoParent(String)
-} derive(Eq, Debug)
+}
 
 ///|
 /// Return a readable diagnostic for a lineage error.

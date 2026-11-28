@@ -3,16 +3,17 @@
 ///
 /// All specified conditions must match (AND semantics). An empty filter
 /// matches all experiments.
+#derive(Debug)
 pub struct ExperimentSearchFilter {
   priv name_contains : String
   priv description_contains : String
   priv tags_any : Array[String]
-} derive(Debug)
+}
 
 ///|
 /// Build an empty experiment search filter.
 pub fn ExperimentSearchFilter::new() -> ExperimentSearchFilter {
-  { name_contains: "", description_contains: "", tags_any: [] }
+  { name_contains: "", description_contains: "", tags_any: [], }
 }
 
 ///|
@@ -21,7 +22,7 @@ pub fn ExperimentSearchFilter::with_name_contains(
   self : ExperimentSearchFilter,
   substring : String,
 ) -> ExperimentSearchFilter {
-  { ..self, name_contains: substring }
+  { ..self, name_contains: substring, }
 }
 
 ///|
@@ -30,7 +31,7 @@ pub fn ExperimentSearchFilter::with_description_contains(
   self : ExperimentSearchFilter,
   substring : String,
 ) -> ExperimentSearchFilter {
-  { ..self, description_contains: substring }
+  { ..self, description_contains: substring, }
 }
 
 ///|
@@ -39,7 +40,7 @@ pub fn ExperimentSearchFilter::with_tags_any(
   self : ExperimentSearchFilter,
   tags : Array[String],
 ) -> ExperimentSearchFilter {
-  { ..self, tags_any: tags.copy() }
+  { ..self, tags_any: tags.copy(), }
 }
 
 ///|
@@ -134,8 +135,8 @@ pub fn TrackingStore::experiments_by_name(
 /// that status across all experiments.
 pub fn TrackingStore::run_status_summary(
   self : TrackingStore,
-) -> Map[String, Int] {
-  let summary : Map[String, Int] = Map([])
+) -> Map[String, Int32] {
+  let summary : Map[String, Int32] = Map([])
   for run in self.runs {
     let status_label = run.status().label()
     match summary.get(status_label) {
@@ -150,8 +151,8 @@ pub fn TrackingStore::run_status_summary(
 /// Count experiments by tag.
 ///
 /// Returns a map from tag to the count of experiments with that tag.
-pub fn TrackingStore::tag_summary(self : TrackingStore) -> Map[String, Int] {
-  let summary : Map[String, Int] = Map([])
+pub fn TrackingStore::tag_summary(self : TrackingStore) -> Map[String, Int32] {
+  let summary : Map[String, Int32] = Map([])
   for exp in self.experiments {
     for tag in exp.tags() {
       match summary.get(tag) {
@@ -165,7 +166,7 @@ pub fn TrackingStore::tag_summary(self : TrackingStore) -> Map[String, Int] {
 
 ///|
 /// Return the total number of parameters across all runs.
-pub fn TrackingStore::total_param_count(self : TrackingStore) -> Int {
+pub fn TrackingStore::total_param_count(self : TrackingStore) -> Int32 {
   let mut total = 0
   for run in self.runs {
     total += run.param_count()
@@ -175,7 +176,7 @@ pub fn TrackingStore::total_param_count(self : TrackingStore) -> Int {
 
 ///|
 /// Return the total number of metrics across all runs.
-pub fn TrackingStore::total_metric_count(self : TrackingStore) -> Int {
+pub fn TrackingStore::total_metric_count(self : TrackingStore) -> Int32 {
   let mut total = 0
   for run in self.runs {
     total += run.metric_count()
@@ -185,7 +186,7 @@ pub fn TrackingStore::total_metric_count(self : TrackingStore) -> Int {
 
 ///|
 /// Return the total number of artifacts across all runs.
-pub fn TrackingStore::total_artifact_count(self : TrackingStore) -> Int {
+pub fn TrackingStore::total_artifact_count(self : TrackingStore) -> Int32 {
   let mut total = 0
   for run in self.runs {
     total += run.artifact_count()

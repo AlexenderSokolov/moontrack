@@ -77,6 +77,18 @@ moon run cmd/query    # Query CLI: filter, sort, export
 moon run cmd/bench    # Benchmark: 20 experiments × 50 runs
 ```
 
+The source checkout uses the default `wasm` backend. It has been verified
+with MoonBit compiler `v1.0.0-rc1+3c0520448` and `moon 0.1.20261126`.
+CI runs formatting, API interface generation, strict checks, the build, tests,
+and all four CLI examples on Ubuntu. From the source checkout:
+
+```bash
+moon version --all
+moon check --deny-warn
+moon build --deny-warn
+moon test --deny-warn
+```
+
 ## Project Layout
 
 ```text

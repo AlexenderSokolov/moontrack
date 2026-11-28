@@ -55,6 +55,17 @@ moon run cmd/query    # 查询 CLI：过滤、排序、导出
 moon run cmd/bench    # 基准测试：20 实验 × 50 运行
 ```
 
+源码使用默认的 `wasm` 后端，已用 MoonBit 编译器
+`v1.0.0-rc1+3c0520448` 和 `moon 0.1.20261126` 验证。CI 在 Ubuntu
+检查格式和公开接口，执行严格检查、构建、测试及上述四个示例。在源码目录运行：
+
+```bash
+moon version --all
+moon check --deny-warn
+moon build --deny-warn
+moon test --deny-warn
+```
+
 ## 许可证
 
 Apache-2.0。详见 [LICENSE](LICENSE)。

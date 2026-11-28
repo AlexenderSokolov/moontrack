@@ -1,31 +1,33 @@
 ///|
 /// Direction indicating whether a higher or lower metric value is better.
+#derive(Eq, Debug)
 pub(all) enum MetricDirection {
   HigherBetter
   LowerBetter
   None_
-} derive(Eq, Debug)
+}
 
 ///|
 /// A metric value recorded at a specific step.
+#derive(Eq, Debug)
 pub struct Metric {
   priv key : String
   priv value : Double
-  priv step : Int
+  priv step : Int32
   priv timestamp : String
   priv direction : MetricDirection
   priv threshold : Double?
-} derive(Eq, Debug)
+}
 
 ///|
 /// Build a metric with default direction `None` and no threshold.
 pub fn Metric::new(
   key : String,
   value : Double,
-  step : Int,
+  step : Int32,
   timestamp : String,
 ) -> Metric {
-  { key, value, step, timestamp, direction: None_, threshold: None }
+  { key, value, step, timestamp, direction: None_, threshold: None, }
 }
 
 ///|
@@ -42,7 +44,7 @@ pub fn Metric::value(self : Metric) -> Double {
 
 ///|
 /// Return the step number.
-pub fn Metric::step(self : Metric) -> Int {
+pub fn Metric::step(self : Metric) -> Int32 {
   self.step
 }
 
@@ -76,7 +78,7 @@ pub fn Metric::with_direction(
 ///|
 /// Set the metric threshold.
 pub fn Metric::with_threshold(self : Metric, threshold : Double) -> Metric {
-  { ..self, threshold: Some(threshold) }
+  { ..self, threshold: Some(threshold), }
 }
 
 ///|
